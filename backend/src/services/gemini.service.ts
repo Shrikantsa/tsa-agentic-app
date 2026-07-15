@@ -28,6 +28,23 @@ class GeminiService {
     return GeminiService.instance;
   }
 
+  async generateEmbeddings(texts: string[]): Promise<number[][]> {
+    const response = await this.genAI.models.embedContent({
+      model: 'gemini-embedding-001',
+      contents: texts,
+      config: {
+        taskType: 'RETRIEVAL_DOCUMENT',
+      },
+    });
+
+    const embeddings = response.embeddings ?? [];
+    if (!embeddings.length) {
+      throw new Error('No embeddings were returned by Gemini.');
+    }
+
+    return embeddings.map((embedding: any) => embedding.values ?? embedding?.embedding?.values ?? []);
+  }
+
   async generateResponseWithTools(prompt: string, mcpClient: Client): Promise<string> {
     try {
       const response = await this.genAI.models.generateContent({
