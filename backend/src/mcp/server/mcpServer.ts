@@ -1,6 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { registerWeatherTools } from './tools/weather.tool.ts';
 import { registerRagTools } from './tools/rag.tool.ts';
+import { registerPayPalTools } from './tools/paypal.tool.ts';
 
 export function createMcpServer() {
   console.log('Creating MCP Server Instance...');
@@ -12,5 +13,6 @@ export function createMcpServer() {
 
   registerWeatherTools(server);
   registerRagTools(server);
+  registerPayPalTools(server);
   return server;
 }

@@ -1,0 +1,39 @@
+syntax = "proto3";
+package payment;
+
+service PaymentService {
+  rpc CreatePayment(CreatePaymentRequest) returns (CreatePaymentResponse) {}
+  rpc CapturePayment(CapturePaymentRequest) returns (CapturePaymentResponse) {}
+}
+
+message CreatePaymentRequest {
+  string checkout_id = 1;
+  string payment_order_id = 2;
+  string domain = 3;
+  string reference_id = 4;
+  string payer_id = 5;
+  string amount = 6;
+  string currency = 7;
+  string return_url = 11;
+  string cancel_url = 12;
+  string idempotency_key = 13;
+}
+
+message CreatePaymentResponse {
+  int32 status = 1;
+  string message = 2;
+  string payment_order_id = 3;
+  string paypal_order_id = 4;
+  string approve_url = 5;
+  string payment_order_status = 6;
+}
+
+message CapturePaymentRequest {
+  string payment_order_id = 1;
+  string paypal_order_id = 2;
+}
+
+message CapturePaymentResponse {
+  int32 status = 1;
+  string message = 2;
+}
