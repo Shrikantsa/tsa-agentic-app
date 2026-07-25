@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  payment-service:
+    image: your-payment-service-image
+    ports:
+      - "50061:50061"
+    environment:
+      PORT: 50061
+
+  tsa-agentic-app:
+    build: ./backend
+    environment:
+      PAYMENT_SERVICE_URL: payment-service:50061
+      PAYPAL_RETURN_URL: https://example.com/payment/success
+      PAYPAL_CANCEL_URL: https://example.com/payment/cancel
+    depends_on:
+      - payment-service
