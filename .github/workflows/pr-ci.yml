@@ -1,0 +1,51 @@
+name: PR CI
+
+on:
+  pull_request:
+    branches:
+      - master
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+
+jobs:
+  validate:
+    name: Validate feature branch PR
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install backend dependencies
+        run: |
+          cd backend
+          npm install
+
+      - name: Install frontend dependencies
+        run: |
+          cd frontend
+          npm install
+
+      - name: Run backend type check
+        run: |
+          cd backend
+          npm run build
+
+      - name: Run frontend type check
+        run: |
+          cd frontend
+          npm run build
+
+      - name: Run frontend lint
+        run: |
+          cd frontend
+          npm run lint
