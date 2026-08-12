@@ -115,3 +115,16 @@ You can also test the backend APIs directly:
 - PayPal integration requires a running NestJS payment microservice implementing the gRPC contract. See `backend/src/proto/payment.proto` for the service definition.
 - PayPal tools will gracefully fail if the payment microservice is not reachable; check `PAYMENT_SERVICE_URL` in your environment configuration.
 - For Docker-based deployment, use `docker-compose.yml` to orchestrate the MCP backend and payment microservice.
+
+## GitHub Actions PR CI
+
+This repository includes a GitHub Actions workflow for pull requests targeting `master`.
+
+The workflow runs on PR events such as opened, reopened, synchronized, and ready_for_review. It performs:
+
+- repository checkout
+- Node.js setup (version 20)
+- backend dependency install and type-check build
+- frontend dependency install, build, and lint
+
+To use it, push your feature branch and open a PR into `master`. The CI status appears on the PR.
